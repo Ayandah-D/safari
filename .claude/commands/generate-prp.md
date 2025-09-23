@@ -40,13 +40,17 @@ Using PRPs/templates/prp_base.md as template:
 - Include error handling strategy
 - list tasks to be completed to fullfill the PRP in the order they should be completed
 
-### Validation Gates (Must be Executable) eg for python
-```bash
-# Syntax/Style
-ruff check --fix && mypy .
+### Validation Gates (Must be Executable) eg for java
+```# Syntax/Style (Checkstyle, PMD, SpotBugs)
+mvn checkstyle:check
+mvn pmd:check
+mvn spotbugs:check
 
-# Unit Tests
-uv run pytest tests/ -v
+# Compile & Verify (ensures code compiles and passes verification phase)
+mvn clean verify
+
+# Unit Tests (JUnit 5 + Mockito)
+mvn test -Dtest=*Test
 
 ```
 
@@ -56,7 +60,6 @@ uv run pytest tests/ -v
 
 ## Output
 Save as: `PRPs/{feature-name}.md`
-
 ## Quality Checklist
 - [ ] All necessary context included
 - [ ] Validation gates are executable by AI
